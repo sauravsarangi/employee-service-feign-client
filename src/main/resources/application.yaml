@@ -1,0 +1,33 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: employee-service-feign-client
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000   # ms
+            readTimeout: 3000      # ms
+            loggerLevel: basic     # basic in prod; full only in dev
+
+employee:
+  service:
+    url: http://localhost:8096
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [corrId=%X{correlationId}] %logger{36} - %msg%n"
+
+
+# Feign best practice: explicit timeouts to avoid hanging threads
+
